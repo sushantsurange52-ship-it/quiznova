@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="QuizNova is a responsive interactive quiz application built using HTML, CSS, and Vanilla JavaScript."
+  >
+
+  <meta name="theme-color" content="#08111f">
+
+  <title>QuizNova — Interactive Knowledge Arena</title>
+
+  <link rel="stylesheet" href="./css/style.css">
+
+  <script src="./js/questions.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+
+<body data-theme="dark">
+  <a class="skip-link" href="#main-content">
+    Skip to quiz content
+  </a>
+
+  <!-- Background decoration -->
+  <div class="ambient-background" aria-hidden="true">
+    <span class="ambient-orb ambient-orb-one"></span>
+    <span class="ambient-orb ambient-orb-two"></span>
+    <span class="ambient-grid"></span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <button
+        class="brand"
+        id="brand-home-button"
+        type="button"
+        aria-label="Return to QuizNova home"
+      >
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <path
+              d="M24 5 8 12v11c0 10 6.7 16.8 16 20 9.3-3.2 16-10 16-20V12Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+
+            <path
+              d="M18 20a6 6 0 1 1 9.8 4.6C25.5 26.4 24 27.7 24 30"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+
+            <circle
+              cx="24"
+              cy="35"
+              r="1.8"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+
+        <span class="brand-copy">
+          <strong>QuizNova</strong>
+          <small>Think. Answer. Conquer.</small>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button
+          class="header-control"
+          id="history-button"
+          type="button"
+          aria-label="View quiz history"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 12a9 9 0 1 0 3-6.7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+
+            <path
+              d="M3 4v5h5M12 7v5l3 2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <button
+          class="header-control"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+        >
+          <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================================================
+         Start screen
+    =================================================== -->
+
+    <section
+      class="screen start-screen active"
+      id="start-screen"
+      aria-labelledby="start-title"
+    >
+      <div class="start-hero">
+        <div class="start-hero-content">
+          <p class="eyebrow">
+            Interactive Knowledge Arena
+          </p>
+
+          <h1 id="start-title">
+            Challenge your mind.
+            <span>Conquer the quiz.</span>
+          </h1>
+
+          <p class="hero-description">
+            Select your category, difficulty, number of questions, and timer.
+            Answer carefully, track your progress, and review every result.
+          </p>
+
+          <div class="hero-statistics">
+            <article>
+              <strong id="total-question-count">0</strong>
+              <span>Questions</span>
+            </article>
+
+            <article>
+              <strong id="total-category-count">0</strong>
+              <span>Categories</span>
+            </article>
+
+            <article>
+              <strong id="best-score-display">0%</strong>
+              <span>Best Score</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="knowledge-core">
+            <span class="knowledge-ring ring-one"></span>
+            <span class="knowledge-ring ring-two"></span>
+            <span class="knowledge-ring ring-three"></span>
+
+            <div class="knowledge-center">
+              <strong>?</strong>
+            </div>
+
+            <span class="knowledge-node node-one">
+              AI
+            </span>
+
+            <span class="knowledge-node node-two">
+              01
+            </span>
+
+            <span class="knowledge-node node-three">
+              π
+            </span>
+
+            <span class="knowledge-node node-four">
+              🌍
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz configuration -->
+      <section
+        class="quiz-setup-section"
+        aria-labelledby="quiz-setup-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Mission setup</p>
+
+            <h2 id="quiz-setup-title">
+              Configure your challenge
+            </h2>
+          </div>
+
+          <p>
+            Choose the quiz settings that match your current knowledge level.
+          </p>
+        </div>
+
+        <form
+          class="quiz-setup-form"
+          id="quiz-setup-form"
+        >
+          <div class="setup-grid">
+            <!-- Category -->
+            <fieldset class="setup-card">
+              <legend>
+                <span>01</span>
+                Select category
+              </legend>
+
+              <label
+                class="select-label"
+                for="category-select"
+              >
+                Quiz category
+              </label>
+
+              <select
+                id="category-select"
+                name="category"
+                required
+              >
+                <option value="all">
+                  All Categories
+                </option>
+
+                <option value="general-knowledge">
+                  General Knowledge
+                </option>
+
+                <option value="science">
+                  Science
+                </option>
+
+                <option value="technology">
+                  Technology
+                </option>
+
+                <option value="history">
+                  History
+                </option>
+
+                <option value="geography">
+                  Geography
+                </option>
+
+                <option value="sports">
+                  Sports
+                </option>
+              </select>
+
+              <p>
+                Select one category or combine all available topics.
+              </p>
+            </fieldset>
+
+            <!-- Difficulty -->
+            <fieldset class="setup-card">
+              <legend>
+                <span>02</span>
+                Select difficulty
+              </legend>
+
+              <div
+                class="segmented-control"
+                id="difficulty-control"
+              >
+                <label>
+                  <input
+                    type="radio"
+                    name="difficulty"
+                    value="all"
+                    checked
+                  >
+
+                  <span>Mixed</span>
+                </label>
+
+                <label>
+                  <input
+                    type="radio"
+                    name="difficulty"
+                    value="easy"
+                  >
+
+                  <span>Easy</span>
+                </label>
+
+                <label>
+                  <input
+                    type="radio"
+                    name="difficulty"
+                    value="medium"
+                  >
+
+                  <span>Medium</span>
+                </label>
+
+                <label>
+                  <input
+                    type="radio"
+                    name="difficulty"
+                    value="hard"
+                  >
+
+                  <span>Hard</span>
+                </label>
+              </div>
+
+              <p>
+                Mixed mode combines questions from every difficulty level.
+              </p>
+            </fieldset>
+
+            <!-- Question count -->
+            <fieldset class="setup-card">
+              <legend>
+                <span>03</span>
+                Question count
+              </legend>
+
+              <div
+                class="option-button-grid"
+                id="question-count-control"
+              >
+                <label>
+                  <input
+                    type="radio"
+                    name="question-count"
+                    value="5"
+                    checked
+                  >
+
+                  <span>
+                    <strong>5</strong>
+                    Quick
+                  </span>
+                </label>
+
+                <label>
+                  <input
+                    type="radio"
+                    name="question-count"
+                    value="10"
+                  >
+
+                  <span>
+                    <strong>10</strong>
+                    Standard
+                  </span>
+                </label>
+
+                <label>
+                  <input
+                    type="radio"
+                    name="question-count"
+                    value="15"
+                  >
+
+                  <span>
+                    <strong>15</strong>
+                    Challenge
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Timer -->
+            <fieldset class="setup-card">
+              <legend>
+                <span>04</span>
+                Question timer
+              </legend>
+
+              <div
+                class="option-button-grid timer-option-grid"
+                id="timer-control"
+              >
+                <label>
+                  <input
+                    type="radio"
+                    name="timer"
+                    value="0"
+                  >
+
+                  <span>
+                    <strong>∞</strong>
+                    No limit
+                  </span>
+                </label>
+
+                <label>
+                  <input
+                    type="radio"
+                    name="timer"
+                    value="15"
+                  >
+
+                  <span>
+                    <strong>15s</strong>
+                    Fast
+                  </span>
+                </label>
+
+                <label>
+                  <input
+                    type="radio"
+                    name="timer"
+                    value="30"
+                    checked
+                  >
+
+                  <span>
+                    <strong>30s</strong>
+                    Balanced
+                  </span>
+                </label>
+
+                <label>
+                  <input
+                    type="radio"
+                    name="timer"
+                    value="60"
+                  >
+
+                  <span>
+                    <strong>60s</strong>
+                    Relaxed
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="setup-summary">
+            <div>
+              <p class="eyebrow">
+                Selected mission
+              </p>
+
+              <p id="setup-summary-text">
+                5 questions • Mixed difficulty • All Categories • 30 seconds
+              </p>
+            </div>
+
+            <button
+              class="primary-button start-quiz-button"
+              id="start-quiz-button"
+              type="submit"
+            >
+              Start Quiz
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <p
+            class="setup-error"
+            id="setup-error"
+            role="alert"
+            hidden
+          ></p>
+        </form>
+      </section>
+
+      <!-- Feature cards -->
+      <section
+        class="feature-section"
+        aria-labelledby="features-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Arena systems</p>
+
+            <h2 id="features-title">
+              Built for focused learning
+            </h2>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article>
+            <span aria-hidden="true">⚡</span>
+            <h3>Timed Challenges</h3>
+            <p>
+              Test both knowledge and decision-making speed.
+            </p>
+          </article>
+
+          <article>
+            <span aria-hidden="true">📊</span>
+            <h3>Performance Analysis</h3>
+            <p>
+              Review accuracy, score, unanswered questions, and rank.
+            </p>
+          </article>
+
+          <article>
+            <span aria-hidden="true">🧠</span>
+            <h3>Answer Explanations</h3>
+            <p>
+              Learn why each answer is correct after completing the quiz.
+            </p>
+          </article>
+
+          <article>
+            <span aria-hidden="true">🏆</span>
+            <h3>Score History</h3>
+            <p>
+              Save previous attempts and track your best performance.
+            </p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================================================
+         Quiz screen
+    =================================================== -->
+
+    <section
+      class="screen quiz-screen"
+      id="quiz-screen"
+      aria-labelledby="question-title"
+      hidden
+    >
+      <!-- Quiz toolbar -->
+      <div class="quiz-toolbar">
+        <div class="quiz-toolbar-information">
+          <span
+            class="quiz-category-badge"
+            id="quiz-category-badge"
+          >
+            General Knowledge
+          </span>
+
+          <span
+            class="quiz-difficulty-badge"
+            id="quiz-difficulty-badge"
+          >
+            Mixed
+          </span>
+        </div>
+
+        <button
+          class="quit-quiz-button"
+          id="quit-quiz-button"
+          type="button"
+        >
+          Quit Quiz
+        </button>
+      </div>
+
+      <!-- Progress -->
+      <div class="quiz-progress-panel">
+        <div class="quiz-progress-information">
+          <p>
+            Question
+            <strong id="current-question-number">1</strong>
+            of
+            <strong id="quiz-question-total">5</strong>
+          </p>
+
+          <p>
+            Answered
+            <strong id="answered-question-count">0</strong>
+          </p>
+        </div>
+
+        <div
+          class="quiz-progress-track"
+          role="progressbar"
+          aria-label="Quiz progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="quiz-progress-track"
+        >
+          <span id="quiz-progress-bar"></span>
+        </div>
+      </div>
+
+      <!-- Main question panel -->
+      <div class="question-layout">
+        <article class="question-card">
+          <div class="question-card-header">
+            <span
+              class="question-type"
+              id="question-type"
+            >
+              Multiple Choice
+            </span>
+
+            <div
+              class="timer"
+              id="question-timer"
+              aria-live="polite"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="9"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+
+                <path
+                  d="M12 7v5l3 2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <span id="timer-value">30</span>
+            </div>
+          </div>
+
+          <p
+            class="question-number-label"
+            id="question-number-label"
+          >
+            Question 01
+          </p>
+
+          <h1 id="question-title">
+            Question text will appear here.
+          </h1>
+
+          <div
+            class="answer-grid"
+            id="answer-grid"
+            role="radiogroup"
+            aria-labelledby="question-title"
+          >
+            <!-- Generated by app.js -->
+          </div>
+
+          <div
+            class="answer-feedback"
+            id="answer-feedback"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            <div>
+              <span
+                class="feedback-icon"
+                id="feedback-icon"
+                aria-hidden="true"
+              >
+                ✓
+              </span>
+
+              <div>
+                <strong id="feedback-title">
+                  Correct answer
+                </strong>
+
+                <p id="feedback-message">
+                  Explanation appears here.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Question navigator -->
+        <aside class="question-navigator">
+          <div class="question-navigator-header">
+            <p class="eyebrow">
+              Question map
+            </p>
+
+            <h2>Mission progress</h2>
+          </div>
+
+          <div
+            class="question-map"
+            id="question-map"
+            aria-label="Quiz question navigation"
+          >
+            <!-- Generated by app.js -->
+          </div>
+
+          <div class="navigator-legend">
+            <span>
+              <i class="legend-current"></i>
+              Current
+            </span>
+
+            <span>
+              <i class="legend-answered"></i>
+              Answered
+            </span>
+
+            <span>
+              <i class="legend-unanswered"></i>
+              Unanswered
+            </span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Navigation controls -->
+      <div class="quiz-navigation">
+        <button
+          class="secondary-button"
+          id="previous-question-button"
+          type="button"
+          disabled
+        >
+          <span aria-hidden="true">←</span>
+          Previous
+        </button>
+
+        <p id="keyboard-help">
+          Use keys 1–4 to select an answer.
+        </p>
+
+        <button
+          class="primary-button"
+          id="next-question-button"
+          type="button"
+        >
+          Next Question
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <button
+          class="primary-button submit-quiz-button"
+          id="submit-quiz-button"
+          type="button"
+          hidden
+        >
+          Submit Quiz
+          <span aria-hidden="true">✓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         Result screen
+    =================================================== -->
+
+    <section
+      class="screen result-screen"
+      id="result-screen"
+      aria-labelledby="result-title"
+      hidden
+    >
+      <div class="result-hero">
+        <div class="result-badge" id="result-badge">
+          <span aria-hidden="true">🏆</span>
+        </div>
+
+        <p class="eyebrow">
+          Mission completed
+        </p>
+
+        <h1 id="result-title">
+          Quiz complete!
+        </h1>
+
+        <p id="result-message">
+          Your final performance report is ready.
+        </p>
+      </div>
+
+      <div class="result-dashboard">
+        <!-- Score -->
+        <article class="score-card">
+          <div
+            class="score-circle"
+            id="score-circle"
+            style="--score-percentage: 0deg;"
+          >
+            <div>
+              <strong id="final-score-percentage">0%</strong>
+              <span>Accuracy</span>
+            </div>
+          </div>
+
+          <div class="score-information">
+            <p class="eyebrow">Final score</p>
+
+            <h2>
+              <span id="final-score">0</span>
+              /
+              <span id="final-question-total">5</span>
+            </h2>
+
+            <p>
+              Performance Rank:
+              <strong id="performance-rank">
+                Beginner
+              </strong>
+            </p>
+          </div>
+        </article>
+
+        <!-- Result statistics -->
+        <div class="result-statistics">
+          <article>
+            <span class="result-stat-icon correct" aria-hidden="true">
+              ✓
+            </span>
+
+            <div>
+              <strong id="correct-answer-count">0</strong>
+              <span>Correct</span>
+            </div>
+          </article>
+
+          <article>
+            <span class="result-stat-icon incorrect" aria-hidden="true">
+              ×
+            </span>
+
+            <div>
+              <strong id="incorrect-answer-count">0</strong>
+              <span>Incorrect</span>
+            </div>
+          </article>
+
+          <article>
+            <span class="result-stat-icon unanswered" aria-hidden="true">
+              —
+            </span>
+
+            <div>
+              <strong id="unanswered-count">0</strong>
+              <span>Unanswered</span>
+            </div>
+          </article>
+
+          <article>
+            <span class="result-stat-icon time" aria-hidden="true">
+              ◷
+            </span>
+
+            <div>
+              <strong id="completion-time">0:00</strong>
+              <span>Total Time</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Performance details -->
+      <section
+        class="performance-section"
+        aria-labelledby="performance-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">
+              Performance report
+            </p>
+
+            <h2 id="performance-title">
+              Mission analysis
+            </h2>
+          </div>
+        </div>
+
+        <div class="performance-grid">
+          <article>
+            <span>Category</span>
+            <strong id="result-category">
+              All Categories
+            </strong>
+          </article>
+
+          <article>
+            <span>Difficulty</span>
+            <strong id="result-difficulty">
+              Mixed
+            </strong>
+          </article>
+
+          <article>
+            <span>Average answer time</span>
+            <strong id="average-answer-time">
+              0 seconds
+            </strong>
+          </article>
+
+          <article>
+            <span>Best score</span>
+            <strong id="result-best-score">
+              0%
+            </strong>
+          </article>
+        </div>
+      </section>
+
+      <div class="result-actions">
+        <button
+          class="secondary-button"
+          id="review-answers-button"
+          type="button"
+        >
+          Review Answers
+        </button>
+
+        <button
+          class="secondary-button"
+          id="retry-quiz-button"
+          type="button"
+        >
+          Retry Quiz
+        </button>
+
+        <button
+          class="primary-button"
+          id="new-quiz-button"
+          type="button"
+        >
+          New Quiz
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         Review screen
+    =================================================== -->
+
+    <section
+      class="screen review-screen"
+      id="review-screen"
+      aria-labelledby="review-title"
+      hidden
+    >
+      <div class="review-header">
+        <div>
+          <p class="eyebrow">
+            Answer intelligence
+          </p>
+
+          <h1 id="review-title">
+            Review your answers
+          </h1>
+
+          <p>
+            Study each question, your selected answer, the correct answer,
+            and the explanation.
+          </p>
+        </div>
+
+        <button
+          class="secondary-button"
+          id="return-results-button"
+          type="button"
+        >
+          Return to Results
+        </button>
+      </div>
+
+      <div
+        class="review-list"
+        id="review-list"
+      >
+        <!-- Generated by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================================================
+       History drawer
+  =================================================== -->
+
+  <div
+    class="history-overlay"
+    id="history-overlay"
+    hidden
+  ></div>
+
+  <aside
+    class="history-drawer"
+    id="history-drawer"
+    aria-labelledby="history-title"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="history-drawer-header">
+      <div>
+        <p class="eyebrow">
+          Previous missions
+        </p>
+
+        <h2 id="history-title">
+          Quiz History
+        </h2>
+      </div>
+
+      <button
+        class="drawer-close-button"
+        id="close-history-button"
+        type="button"
+        aria-label="Close quiz history"
+      >
+        ×
+      </button>
+    </div>
+
+    <div
+      class="history-list"
+      id="history-list"
+    >
+      <!-- Generated by app.js -->
+    </div>
+
+    <div
+      class="history-empty-state"
+      id="history-empty-state"
+    >
+      <span aria-hidden="true">📊</span>
+
+      <h3>No quiz history yet</h3>
+
+      <p>
+        Complete your first quiz to generate a performance record.
+      </p>
+    </div>
+
+    <button
+      class="clear-history-button"
+      id="clear-history-button"
+      type="button"
+    >
+      Clear Quiz History
+    </button>
+  </aside>
+
+  <!-- ==================================================
+       Quit confirmation dialog
+  =================================================== -->
+
+  <dialog
+    class="confirmation-dialog"
+    id="quit-dialog"
+  >
+    <form method="dialog">
+      <span class="dialog-icon" aria-hidden="true">
+        ⚠
+      </span>
+
+      <p class="eyebrow">
+        Mission interruption
+      </p>
+
+      <h2>
+        Quit the current quiz?
+      </h2>
+
+      <p>
+        Your current answers and progress will be lost.
+      </p>
+
+      <div class="dialog-actions">
+        <button
+          class="secondary-button"
+          id="cancel-quit-button"
+          value="cancel"
+        >
+          Continue Quiz
+        </button>
+
+        <button
+          class="danger-button"
+          id="confirm-quit-button"
+          value="confirm"
+        >
+          Quit Quiz
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================================================
+       Submit confirmation dialog
+  =================================================== -->
+
+  <dialog
+    class="confirmation-dialog"
+    id="submit-dialog"
+  >
+    <form method="dialog">
+      <span class="dialog-icon" aria-hidden="true">
+        ✓
+      </span>
+
+      <p class="eyebrow">
+        Final confirmation
+      </p>
+
+      <h2>
+        Submit your answers?
+      </h2>
+
+      <p id="submit-dialog-message">
+        Review unanswered questions before completing the quiz.
+      </p>
+
+      <div class="dialog-actions">
+        <button
+          class="secondary-button"
+          id="cancel-submit-button"
+          value="cancel"
+        >
+          Continue Quiz
+        </button>
+
+        <button
+          class="primary-button"
+          id="confirm-submit-button"
+          value="confirm"
+        >
+          Submit Answers
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast -->
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    hidden
+  >
+    <span
+      class="toast-icon"
+      id="toast-icon"
+      aria-hidden="true"
+    >
+      ✓
+    </span>
+
+    <p id="toast-message">
+      Notification
+    </p>
+
+    <button
+      class="toast-close-button"
+      id="toast-close-button"
+      type="button"
+      aria-label="Close notification"
+    >
+      ×
+    </button>
+  </div>
+
+  <div
+    class="sr-only"
+    id="screen-reader-status"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+
+  <noscript>
+    <div class="noscript-message">
+      <h2>JavaScript is required</h2>
+
+      <p>
+        Enable JavaScript to load QuizNova questions and interactive features.
+      </p>
+    </div>
+  </noscript>
+</body>
+</html>
